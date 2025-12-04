@@ -1,0 +1,51 @@
+<%- include('partials/header') %>
+
+<h2 style="border-bottom: 2px solid #007bff; padding-bottom: 10px;">Panel de Administración</h2>
+<p>Bienvenido, <strong><%= usuario.username %></strong>. Aquí puedes gestionar los tickets de todos los usuarios.</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Fecha</th>
+            <th>Usuario</th>
+            <th>Título</th>
+            <th>Estado</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% if (tickets.length === 0) { %>
+            <tr><td colspan="5">No hay tickets en el sistema.</td></tr>
+        <% } %>
+
+        <% tickets.forEach(ticket => { %>
+            <tr>
+                <td><%= new Date(ticket.fecha).toLocaleDateString() %></td>
+                <td><%= ticket.creador_nombre ? ticket.creador_nombre : 'Desconocido' %></td>
+                <td>
+                    <strong><%= ticket.titulo %></strong><br>
+                    <small><%= ticket.descripcion %></small>
+                </td>
+                <td>
+                    <% if (ticket.estado === 'pendiente') { %>
+                        <span style="background: #ffeeba; padding: 2px 6px; border-radius: 4px;">Pendiente</span>
+                    <% } else { %>
+                        <span style="background: #d4edda; padding: 2px 6px; border-radius: 4px;">Resuelto</span>
+                    <% } %>
+                </td>
+                <td>
+                    <% if (ticket.estado === 'pendiente') { %>
+                        <a href="/resolver/<%= ticket._id %>" class="btn btn-success" style="font-size: 0.8rem;">
+                            ✓ Marcar Resuelto
+                        </a>
+                    <% } else { %>
+                        <span style="color: #aaa;">Sin acciones</span>
+                    <% } %>
+                    <a href="/eliminar/<%= ticket._id %>" style="color: red; margin-left: 10px; font-size: 0.8rem;" onclick="return confirm('¿Seguro?')">X</a>
+                </td>
+            </tr>
+        <% }) %>
+    </tbody>
+</table>
+
+<%- include('partials/footer') %>

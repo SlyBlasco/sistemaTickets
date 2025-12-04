@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Tickets</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav style="background: #333; padding: 1rem; color: #fff; margin-bottom: 20px;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; background: transparent; box-shadow: none; padding: 0;">
+            <a href="/" style="color: #fff; text-decoration: none; font-weight: bold; font-size: 1.2rem;">Sistema de Tickets</a>
+            
+            <div>
+                <% if (usuario) { %>
+                    <span style="margin-right: 15px;">Hola, <%= usuario.username %> (<%= usuario.rol %>)</span>
+                    <% if (usuario.rol === 'admin' || usuario.rol === 'usuario') { %>
+                        <a href="/panel" style="color: #fff; margin-right: 10px;">Panel</a>
+                    <% } %>
+                    <a href="/logout" class="btn btn-danger" style="padding: 5px 10px; font-size: 0.8rem;">Cerrar Sesión</a>
+                <% } else { %>
+                    <a href="/" style="color: #fff; margin-right: 15px;">Login</a>
+                    <a href="/registro" style="color: #fff;">Registro</a>
+                <% } %>
+            </div>
+        </div>
+    </nav>
+    <div class="container">

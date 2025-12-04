@@ -6,7 +6,7 @@ const ticketController = {};
 // --- LEER TICKETS (READ) ---
 ticketController.verPanel = async (req, res) => {
     try {
-        const database = db.getDb();
+        const database = db.obtenerDb();
         const ticketsCollection = database.collection('tickets');
         const usuario = req.usuario;
 
@@ -35,7 +35,7 @@ ticketController.crearTicket = async (req, res) => {
         const { titulo, descripcion } = req.body;
         const usuario = req.usuario;
         
-        const database = db.getDb();
+        const database = db.obtenerDb();
         const ticketsCollection = database.collection('tickets');
 
         // Insertar documento
@@ -60,7 +60,7 @@ ticketController.crearTicket = async (req, res) => {
 ticketController.resolverTicket = async (req, res) => {
     try {
         const { id } = req.params; // ID del ticket que viene en la URL
-        const database = db.getDb();
+        const database = db.obtenerDb();
         const ticketsCollection = database.collection('tickets');
 
         // Actualizar documento
@@ -81,7 +81,7 @@ ticketController.resolverTicket = async (req, res) => {
 ticketController.eliminarTicket = async (req, res) => {
     try {
         const { id } = req.params;
-        const database = db.getDb();
+        const database = db.obtenerDb();
         const ticketsCollection = database.collection('tickets');
 
         // Eliminar documento

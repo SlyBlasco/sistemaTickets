@@ -41,7 +41,7 @@ authController.registrar = async (req, res) => {
 authController.login = async (req, res) => {
     try {
         const { username, password } = req.body;
-        const database = db.getDb();
+        const database = db.obtenerDb();
         const usuarios = database.collection('usuarios');
 
         // 1. Buscar usuario (Operación READ)
