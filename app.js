@@ -18,18 +18,31 @@ app.use(cookieParser()); // Para leer el JWT de la cookie
 
 // Middleware para pasar usuario a todas las vistas
 app.use((req, res, next) => {
-    // middleware de auth
-    res.locals.usuario = null; 
+    const jwt = require('jsonwebtoken');
+    const token = req.cookies.jwt;
+
+    if (token) {
+        try {
+            const decoded = jwt.verify(token, process.env.JWT_SECRET);
+            // Si es válido, guardamos los datos en res.locals
+            res.locals.usuario = decoded; 
+        } catch (error) {
+            res.locals.usuario = null;
+            res.clearCookie('jwt'); 
+        }
+    } else {
+        res.locals.usuario = null;
+    }
     next();
 });
 
 // --- Rutas Modulares ---
-//app.use('/', require('./src/routes/authRoutes'));
-//app.use('/', require('./src/routes/ticketRoutes'));
+app.use('/', require('./src/routes/authRoutes'));
+app.use('/', require('./src/routes/ticketRoutes'));
 
 const PORT = process.env.PORT;
 
-db.connectToServer().then(() => {
+db.conectarServidor().then(() => {
     app.listen(PORT, () => {
         console.log(`Servidor corriendo en http://localhost:${PORT}`);
     });
