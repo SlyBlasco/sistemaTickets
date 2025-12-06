@@ -1,21 +1,21 @@
 <%- include('partials/header') %>
 
-<h2 style="border-bottom: 2px solid #007bff; padding-bottom: 10px;">Panel de Administración</h2>
-<p>Bienvenido, <strong><%= usuario.username %></strong>. Aquí puedes gestionar los tickets de todos los usuarios.</p>
+<h2>Panel de Administración</h2>
+<p style="margin-bottom: 20px;">Gestión general de incidencias.</p>
 
 <table>
     <thead>
         <tr>
             <th>Fecha</th>
             <th>Usuario</th>
-            <th>Título</th>
+            <th>Incidencia</th>
             <th>Estado</th>
             <th>Acción</th>
         </tr>
     </thead>
     <tbody>
         <% if (tickets.length === 0) { %>
-            <tr><td colspan="5">No hay tickets en el sistema.</td></tr>
+            <tr><td colspan="5" style="text-align:center;">No hay tickets en el sistema.</td></tr>
         <% } %>
 
         <% tickets.forEach(ticket => { %>
@@ -23,25 +23,25 @@
                 <td><%= new Date(ticket.fecha).toLocaleDateString() %></td>
                 <td><%= ticket.creador_nombre ? ticket.creador_nombre : 'Desconocido' %></td>
                 <td>
-                    <strong><%= ticket.titulo %></strong><br>
-                    <small><%= ticket.descripcion %></small>
+                    <div style="font-weight:bold; color:var(--primary);"><%= ticket.titulo %></div>
+                    <div style="font-size:0.9rem;"><%= ticket.descripcion %></div>
                 </td>
                 <td>
                     <% if (ticket.estado === 'pendiente') { %>
-                        <span style="background: #ffeeba; padding: 2px 6px; border-radius: 4px;">Pendiente</span>
+                        <span class="badge badge-pending">Pendiente</span>
                     <% } else { %>
-                        <span style="background: #d4edda; padding: 2px 6px; border-radius: 4px;">Resuelto</span>
+                        <span class="badge badge-solved">Resuelto</span>
                     <% } %>
                 </td>
                 <td>
                     <% if (ticket.estado === 'pendiente') { %>
-                        <a href="/resolver/<%= ticket._id %>" class="btn btn-success" style="font-size: 0.8rem;">
-                            ✓ Marcar Resuelto
+                        <a href="/resolver/<%= ticket._id %>" class="btn btn-success" style="padding: 6px 12px; font-size: 0.8rem;">
+                            ✓ Resolver
                         </a>
                     <% } else { %>
-                        <span style="color: #aaa;">Sin acciones</span>
+                        <span style="color: #b2bec3; font-style: italic;">Completado</span>
                     <% } %>
-                    <a href="/eliminar/<%= ticket._id %>" style="color: red; margin-left: 10px; font-size: 0.8rem;" onclick="return confirm('¿Seguro?')">X</a>
+                    <a href="/eliminar/<%= ticket._id %>" style="color: var(--danger); margin-left: 10px; font-weight:bold; text-decoration:none;" onclick="return confirm('¿Eliminar?')">✕</a>
                 </td>
             </tr>
         <% }) %>

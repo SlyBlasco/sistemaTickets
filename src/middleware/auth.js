@@ -29,4 +29,24 @@ const esAdmin = (req, res, next) => {
     res.status(403).send("<h1>403 - Acceso Denegado: Se requieren permisos de Administrador</h1>");
 };
 
-module.exports = { verificarToken, esAdmin };
+// Middleware para redirigir si ya existe sesion activa
+const redirigirSiAutenticado = (req, res, next) => {
+    const token = req.cookies.jwt;
+
+    if (token) {
+        try {
+            // Validar token
+            jwt.verify(token, process.env.JWT_SECRET);
+            //Redegirigir al panel
+            return res.redirect('/panel');
+        } catch (error) {
+            // Si el token existe pero no sirve, borramos cookie y next
+            res.clearCookie('jwt');
+            return next();
+        }
+    }
+    // Si no hay token pasa al Login/Registro
+    next();
+};
+
+module.exports = { verificarToken, esAdmin, redirigirSiAutenticado };

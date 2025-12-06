@@ -11,7 +11,7 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'src/views'));
 
 // --- Middlewares Globales ---
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname, 'src/public')));
 app.use(express.urlencoded({ extended: true })); // Para leer formularios
 app.use(express.json()); // Para leer JSON
 app.use(cookieParser()); // Para leer el JWT de la cookie

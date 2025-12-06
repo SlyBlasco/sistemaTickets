@@ -2,7 +2,7 @@
 
 <h2>Mis Tickets de Soporte</h2>
 
-<div style="margin-bottom: 30px; padding: 20px; background: #f9f9f9; border-radius: 8px;">
+<div class="card">
     <h3>Crear Nuevo Ticket</h3>
     <form action="/crear-ticket" method="POST">
         <div class="form-group">
@@ -29,19 +29,19 @@
     </thead>
     <tbody>
         <% if (tickets.length === 0) { %>
-            <tr><td colspan="4">No has creado ningún ticket aún.</td></tr>
+            <tr><td colspan="4" style="text-align:center;">No has creado ningún ticket aún.</td></tr>
         <% } %>
 
         <% tickets.forEach(ticket => { %>
             <tr>
                 <td><%= new Date(ticket.fecha).toLocaleDateString() %></td>
-                <td><%= ticket.titulo %></td>
+                <td><strong><%= ticket.titulo %></strong></td>
                 <td><%= ticket.descripcion %></td>
                 <td>
                     <% if (ticket.estado === 'pendiente') { %>
-                        <span style="color: orange; font-weight: bold;">Pendiente</span>
+                        <span class="badge badge-pending">Pendiente</span>
                     <% } else { %>
-                        <span style="color: green; font-weight: bold;">Resuelto</span>
+                        <span class="badge badge-solved">Resuelto</span>
                     <% } %>
                 </td>
             </tr>
